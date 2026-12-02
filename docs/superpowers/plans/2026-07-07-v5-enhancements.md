@@ -511,7 +511,7 @@ Using Edit, find:
 ```
 <header class="top"><div class="wrap">
   <a class="mark" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
-  <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
+  <a class="pro" href="https://ARCKHÉ AI" target="_blank" rel="noopener">PRO</a>
 </div></header>
 ```
 
@@ -520,7 +520,7 @@ Replace with:
 ```
 <header class="top"><div class="wrap">
   <a class="mark" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
-  <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
+  <a class="pro" href="https://ARCKHÉ AI" target="_blank" rel="noopener">PRO</a>
   <span class="course">Nome do curso</span>
 </div></header>
 ```
@@ -1624,7 +1624,7 @@ Using Edit, find:
 ```
 <header class="top"><div class="wrap">
   <a class="mark" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
-  <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
+  <a class="pro" href="https://ARCKHÉ AI" target="_blank" rel="noopener">PRO</a>
 </div></header>
 ```
 
@@ -1633,7 +1633,7 @@ Replace with:
 ```
 <header class="top"><div class="wrap">
   <a class="mark" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
-  <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
+  <a class="pro" href="https://ARCKHÉ AI" target="_blank" rel="noopener">PRO</a>
   <span class="course">SSH e Chaves SSH</span>
 </div></header>
 ```
