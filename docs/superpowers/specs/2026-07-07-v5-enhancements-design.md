@@ -16,7 +16,7 @@ mas as mudanças descritas aqui tocam dois lugares:
 
 1. **A skill** (`~/.claude/skills/formato-curso-v5/assets/*` e `references/*.md`) — pra
    valer pra qualquer curso novo gerado a partir de agora.
-2. **Este curso** (`ssh-basico/assets/*`, `curso.html`, `landing.html`) — retrofit manual,
+2. **Este curso** (`arckhe-ssh-basico/assets/*`, `curso.html`, `landing.html`) — retrofit manual,
    já que os arquivos já foram copiados e publicados antes desta mudança existir.
 
 ## Itens levantados e triagem

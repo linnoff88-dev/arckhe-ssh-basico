@@ -11,7 +11,7 @@
 ## Global Constraints
 
 - No test framework exists in this codebase (static HTML/CSS/JS, no npm/build step) — "tests" in this plan are grep-based structural checks (mirroring the checklist-portêo greps already used to validate `ssh-basico`) plus one manual browser check at the end. There is no `pytest`/`jest` to run.
-- Two locations must both be edited for every skill-level change: the skill itself (`~/.claude/skills/formato-curso-v5/` — a **symlink** to `~/projetos/formato-curso-ARCKHÉ/formato-curso-v5/`, which IS a git repo; work happens on branch `v5-enhancements`, off `main`) and the course (`~/projetos/ssh-basico/`, a separate git repo, worked on directly on `main`). Editing through the symlink path writes through to the real file — either path works, but commits happen in `~/projetos/formato-curso-ARCKHÉ/`.
+- Two locations must both be edited for every skill-level change: the skill itself (`~/.claude/skills/formato-curso-v5/` — a **symlink** to `~/projetos/formato-curso-ARCKHÉ/formato-curso-v5/`, which IS a git repo; work happens on branch `v5-enhancements`, off `main`) and the course (`~/projetos/arckhe-ssh-basico/`, a separate git repo, worked on directly on `main`). Editing through the symlink path writes through to the real file — either path works, but commits happen in `~/projetos/formato-curso-ARCKHÉ/`.
 - Every task commits its own change individually (standard implementer step 4) — this keeps each task reviewer's diff scoped to exactly that task, per `subagent-driven-development`'s design. Task 9 additionally pushes `formato-curso-ARCKHÉ`'s `v5-enhancements` branch (closing out Part A); Task 20 additionally pushes `ssh-basico`'s `main` (closing out Part B) — intermediate tasks commit locally without pushing.
 - `curso.js` is a single IIFE using `var`, `function(){}` and jQuery-less DOM APIs throughout — new code must match this style (no `const`/`let`/arrow functions/template literals), or it will look inconsistent next to 800+ existing lines in the same style.
 - Never touch the router, `norm()`/base state, trilho (`activateFor`/IntersectionObserver), grifo/highlight, or SM-2 quiz logic — per `SKILL.md`'s "Proibido tocar" list. All new code is additive.
@@ -662,13 +662,13 @@ Expected: commit succeeds, `git push` succeeds, `git log` shows all of Part A's 
 
 ---
 
-## Part B — Retrofit `ssh-basico` (`~/projetos/ssh-basico/`)
+## Part B — Retrofit `ssh-basico` (`~/projetos/arckhe-ssh-basico/`)
 
 ### Task 10: Copy updated assets from the skill into the course
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/assets/aula.css` (overwrite with skill's copy)
-- Modify: `~/projetos/ssh-basico/assets/curso.js` (overwrite with skill's copy)
+- Modify: `~/projetos/arckhe-ssh-basico/assets/aula.css` (overwrite with skill's copy)
+- Modify: `~/projetos/arckhe-ssh-basico/assets/curso.js` (overwrite with skill's copy)
 
 **Interfaces:**
 - Consumes: Tasks 1–6 (skill's `aula.css`/`curso.js`, now updated).
@@ -676,15 +676,15 @@ Expected: commit succeeds, `git push` succeeds, `git log` shows all of Part A's 
 - [ ] **Step 1: Copy the files**
 
 ```bash
-cp ~/.claude/skills/formato-curso-v5/assets/aula.css ~/projetos/ssh-basico/assets/aula.css
-cp ~/.claude/skills/formato-curso-v5/assets/curso.js ~/projetos/ssh-basico/assets/curso.js
+cp ~/.claude/skills/formato-curso-v5/assets/aula.css ~/projetos/arckhe-ssh-basico/assets/aula.css
+cp ~/.claude/skills/formato-curso-v5/assets/curso.js ~/projetos/arckhe-ssh-basico/assets/curso.js
 ```
 
 - [ ] **Step 2: Verify**
 
 ```bash
-diff ~/.claude/skills/formato-curso-v5/assets/aula.css ~/projetos/ssh-basico/assets/aula.css
-diff ~/.claude/skills/formato-curso-v5/assets/curso.js ~/projetos/ssh-basico/assets/curso.js
+diff ~/.claude/skills/formato-curso-v5/assets/aula.css ~/projetos/arckhe-ssh-basico/assets/aula.css
+diff ~/.claude/skills/formato-curso-v5/assets/curso.js ~/projetos/arckhe-ssh-basico/assets/curso.js
 ```
 Expected: no output from either `diff` (files identical).
 
@@ -693,7 +693,7 @@ Expected: no output from either `diff` (files identical).
 ### Task 11: Add "exercícios" bar button to `curso.html`
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/curso.html`
+- Modify: `~/projetos/arckhe-ssh-basico/curso.html`
 
 **Interfaces:**
 - Consumes: `#exbtn` wiring from Task 6 (now present in `curso.js`, copied by Task 10).
@@ -717,7 +717,7 @@ Replace with:
 
 - [ ] **Step 2: Verify**
 
-Run: `grep -c 'id="exbtn"' ~/projetos/ssh-basico/curso.html`
+Run: `grep -c 'id="exbtn"' ~/projetos/arckhe-ssh-basico/curso.html`
 Expected: `1`
 
 ---
@@ -725,7 +725,7 @@ Expected: `1`
 ### Task 12: Wrap `.recap-autor`/`.next-action` in `.fecho-wrap` (all 9 aulas, scripted)
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/curso.html` (via Python script, not manual Edit — same block repeats 9 times identically in structure)
+- Modify: `~/projetos/arckhe-ssh-basico/curso.html` (via Python script, not manual Edit — same block repeats 9 times identically in structure)
 
 **Interfaces:** none.
 
@@ -774,7 +774,7 @@ Expected: `9`, `9`, `9`, `9`, `0` respectively (identical to the counts already 
 ### Task 13: `.termdemo` — Aula 2, Step 1 (`ssh -V` vs `ssh -v`)
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/curso.html`
+- Modify: `~/projetos/arckhe-ssh-basico/curso.html`
 
 **Interfaces:** none (content authoring).
 
@@ -851,7 +851,7 @@ debug1: Reading configuration data ...
 - [ ] **Step 3: Verify**
 
 ```bash
-grep -c 'class="fig termdemo' ~/projetos/ssh-basico/curso.html
+grep -c 'class="fig termdemo' ~/projetos/arckhe-ssh-basico/curso.html
 ```
 Expected: `1` (first of 10 across the whole retrofit — this count grows by 1 each task from here on; Task 20 checks the final total).
 
@@ -860,7 +860,7 @@ Expected: `1` (first of 10 across the whole retrofit — this count grows by 1 e
 ### Task 14: `.termdemo` — Aula 3, Steps 1 and 3
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/curso.html`
+- Modify: `~/projetos/arckhe-ssh-basico/curso.html`
 
 - [ ] **Step 1: Step 1 rail figure (`pwd`/`ls` — single variant, no natural common error)**
 
@@ -999,7 +999,7 @@ E: Nêo é possível abrir o arquivo de trava — esqueceu o "sudo" na frente</p
 - [ ] **Step 5: Verify**
 
 ```bash
-grep -c 'class="fig termdemo' ~/projetos/ssh-basico/curso.html
+grep -c 'class="fig termdemo' ~/projetos/arckhe-ssh-basico/curso.html
 ```
 Expected: `3`
 
@@ -1008,7 +1008,7 @@ Expected: `3`
 ### Task 15: `.termdemo` — Aula 6, Steps 1 and 3
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/curso.html`
+- Modify: `~/projetos/arckhe-ssh-basico/curso.html`
 
 - [ ] **Step 1: Step 1 rail figure (`type ...id_ed25519.pub` — pair with wrong filename)**
 
@@ -1155,7 +1155,7 @@ Overwrite (y/n)?
 - [ ] **Step 5: Verify**
 
 ```bash
-grep -c 'class="fig termdemo' ~/projetos/ssh-basico/curso.html
+grep -c 'class="fig termdemo' ~/projetos/arckhe-ssh-basico/curso.html
 ```
 Expected: `5`
 
@@ -1164,7 +1164,7 @@ Expected: `5`
 ### Task 16: `.termdemo` — Aula 7, Steps 2, 3, 4
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/curso.html`
+- Modify: `~/projetos/arckhe-ssh-basico/curso.html`
 
 - [ ] **Step 1: Step 2 rail figure (`mkdir`/`nano` — single variant; the failure only shows up later in step 3/4)**
 
@@ -1407,7 +1407,7 @@ root@vps:~#</pre>
 - [ ] **Step 7: Verify**
 
 ```bash
-grep -c 'class="fig termdemo' ~/projetos/ssh-basico/curso.html
+grep -c 'class="fig termdemo' ~/projetos/arckhe-ssh-basico/curso.html
 ```
 Expected: `8`
 
@@ -1416,7 +1416,7 @@ Expected: `8`
 ### Task 17: `.termdemo` — Aula 8, Step 2
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/curso.html`
+- Modify: `~/projetos/arckhe-ssh-basico/curso.html`
 
 - [ ] **Step 1: Rail figure (config file → `ssh <apelido>` outcome, pair with bad indentation)**
 
@@ -1498,7 +1498,7 @@ root@vps:~#</pre>
 - [ ] **Step 3: Verify**
 
 ```bash
-grep -c 'class="fig termdemo' ~/projetos/ssh-basico/curso.html
+grep -c 'class="fig termdemo' ~/projetos/arckhe-ssh-basico/curso.html
 ```
 Expected: `9`
 
@@ -1507,7 +1507,7 @@ Expected: `9`
 ### Task 18: `.termdemo` — Aula 9, Step 4
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/curso.html`
+- Modify: `~/projetos/arckhe-ssh-basico/curso.html`
 
 - [ ] **Step 1: Rail figure (`systemctl status ssh` vs `sshd` — pair with wrong service name)**
 
@@ -1586,12 +1586,12 @@ sudo systemctl start ssh</pre></div>
 - [ ] **Step 3: Verify — this completes all 10 `.termdemo` instances**
 
 ```bash
-grep -c 'class="fig termdemo' ~/projetos/ssh-basico/curso.html
+grep -c 'class="fig termdemo' ~/projetos/arckhe-ssh-basico/curso.html
 ```
 Expected: `10`
 
 ```bash
-grep -c 'class="termdemo"' ~/projetos/ssh-basico/curso.html
+grep -c 'class="termdemo"' ~/projetos/arckhe-ssh-basico/curso.html
 ```
 Expected: `10` (the 10 mobile copies — each is `class="termdemo"` alone, no `fig`).
 
@@ -1600,7 +1600,7 @@ Expected: `10` (the 10 mobile copies — each is `class="termdemo"` alone, no `f
 ### Task 19: `landing.html` header — add course name
 
 **Files:**
-- Modify: `~/projetos/ssh-basico/landing.html`
+- Modify: `~/projetos/arckhe-ssh-basico/landing.html`
 
 - [ ] **Step 1: Add the CSS rule**
 
@@ -1641,7 +1641,7 @@ Replace with:
 - [ ] **Step 3: Verify**
 
 ```bash
-grep -c 'class="course"' ~/projetos/ssh-basico/landing.html
+grep -c 'class="course"' ~/projetos/arckhe-ssh-basico/landing.html
 ```
 Expected: `1`
 
@@ -1707,18 +1707,18 @@ Expected: `overlap=False` for all 9 aulas, `ALL OK` at the end.
 - [ ] **Step 3: JS syntax check on the final course copy**
 
 ```bash
-node --check ~/projetos/ssh-basico/assets/curso.js
+node --check ~/projetos/arckhe-ssh-basico/assets/curso.js
 ```
 Expected: no output, exit code 0.
 
 - [ ] **Step 4: Manual browser smoke test**
 
-Open `~/projetos/ssh-basico/curso.html` directly in a browser (`file://` path — the course is designed to work offline) and manually confirm:
+Open `~/projetos/arckhe-ssh-basico/curso.html` directly in a browser (`file://` path — the course is designed to work offline) and manually confirm:
 - Aula 2, step 1: the rail shows a "ver o que acontece →" button instead of an SVG diagram; clicking it reveals the `ssh -V` output; clicking "ver o erro comum" swaps to the `ssh -v` output and the button now reads "ver o certo".
 - Scroll to the bottom of aula 2: two buttons appear ("revisar os cartões desta aula" and "refazer exercício desta aula"); the recap text and next-action box now visually line up with the steps above (not stretched edge-to-edge).
 - Top bar: a new "exercícios" button appears between "revisar" and "jornada"; clicking it opens a panel listing all 9 aulas with "ir até ela" / "resetar" per row.
 - Resize the browser to a narrow (phone-width) viewport on aula 2: the mobile card shows the same click-to-reveal termdemo (not empty).
-- Open `~/projetos/ssh-basico/landing.html`: the header now shows "SSH e Chaves SSH" next to the PRO badge.
+- Open `~/projetos/arckhe-ssh-basico/landing.html`: the header now shows "SSH e Chaves SSH" next to the PRO badge.
 
 If any of these fail, stop and fix before committing — this is the only end-to-end check available (no automated browser test exists in this project).
 
