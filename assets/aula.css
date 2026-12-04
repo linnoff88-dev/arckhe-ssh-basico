@@ -2,7 +2,7 @@
   --bg:#0E0D14; --bg2:#15131d; --panel:#1a1824; --panel2:#221f2e;
   --ink:#ECE6D9; --ink-soft:#C7C2D0; --muted:#948DA6; --faint:#6C6580;
   --line:#2A2637; --line2:#37324a;
-  --accent:#7CE0C6; --accent-dim:#4FB79E; --accent-ink:#0E0D14; --warm:#F2B45C;
+  --accent:#6C67BD; --accent-dim:#5A55A0; --accent-ink:#0E0D14; --warm:#AA85B1;
   --figbg1:#1a1824; --figbg2:#15131d;
   --hl:rgba(242,180,92,.28);
   --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --mono:"Space Mono",ui-monospace,monospace;
@@ -85,7 +85,7 @@ h2 .n{font-family:var(--mono);font-size:14px;color:var(--accent);font-weight:400
 code{font-family:var(--mono);font-size:.85em;background:rgba(124,224,198,.12);color:var(--accent);padding:2px 6px;border-radius:5px}
 html[data-theme="papel"] code,html[data-theme="sepia"] code{background:rgba(15,122,97,.12)}
 pre{margin:26px 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--figbg2);color:#D7E9E2;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.7}
-pre .k{color:#7CE0C6} pre .s{color:#F2B45C}
+pre .k{color:#6C67BD} pre .s{color:#AA85B1}
 pre .c{color:#6C6580}
 mark.hl{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px;cursor:pointer}
 .colfig{margin:26px 0;text-align:center;border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(180deg,var(--figbg1),var(--figbg2))}
