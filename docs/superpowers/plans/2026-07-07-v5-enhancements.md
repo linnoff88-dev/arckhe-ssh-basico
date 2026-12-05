@@ -494,13 +494,13 @@ Expected: a number ≥ `15` (non-zero is the real bar; exact count depends on th
 Using Edit, find:
 
 ```
-  header.top .pro{background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:2px 6px;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-decoration:none;margin-left:8px}
+  
 ```
 
 Replace with:
 
 ```
-  header.top .pro{background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:2px 6px;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-decoration:none;margin-left:8px}
+  
   header.top .course{color:var(--muted);font-size:12px;letter-spacing:.04em;border-left:1px solid var(--line2);padding-left:10px;margin-left:2px;font-family:var(--mono)}
 ```
 
@@ -510,8 +510,8 @@ Using Edit, find:
 
 ```
 <header class="top"><div class="wrap">
-  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-  <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
+  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>
+  
 </div></header>
 ```
 
@@ -519,8 +519,8 @@ Replace with:
 
 ```
 <header class="top"><div class="wrap">
-  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-  <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
+  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>
+  
   <span class="course">Nome do curso</span>
 </div></header>
 ```
@@ -1607,13 +1607,13 @@ Expected: `10` (the 10 mobile copies — each is `class="termdemo"` alone, no `f
 Using Edit, find:
 
 ```
-  header.top .pro{background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:2px 6px;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-decoration:none;margin-left:8px}
+  
 ```
 
 Replace with:
 
 ```
-  header.top .pro{background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:2px 6px;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-decoration:none;margin-left:8px}
+  
   header.top .course{color:var(--muted);font-size:12px;letter-spacing:.04em;border-left:1px solid var(--line2);padding-left:10px;margin-left:2px;font-family:var(--mono)}
 ```
 
@@ -1623,8 +1623,8 @@ Using Edit, find:
 
 ```
 <header class="top"><div class="wrap">
-  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-  <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
+  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>
+  
 </div></header>
 ```
 
@@ -1632,8 +1632,8 @@ Replace with:
 
 ```
 <header class="top"><div class="wrap">
-  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-  <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
+  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>
+  
   <span class="course">SSH e Chaves SSH</span>
 </div></header>
 ```
