@@ -510,7 +510,7 @@ Using Edit, find:
 
 ```
 <header class="top"><div class="wrap">
-  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>
+  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ</a>
   
 </div></header>
 ```
@@ -519,7 +519,7 @@ Replace with:
 
 ```
 <header class="top"><div class="wrap">
-  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>
+  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ</a>
   
   <span class="course">Nome do curso</span>
 </div></header>
@@ -1623,7 +1623,7 @@ Using Edit, find:
 
 ```
 <header class="top"><div class="wrap">
-  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>
+  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ</a>
   
 </div></header>
 ```
@@ -1632,7 +1632,7 @@ Replace with:
 
 ```
 <header class="top"><div class="wrap">
-  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a>
+  <a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ</a>
   
   <span class="course">SSH e Chaves SSH</span>
 </div></header>
